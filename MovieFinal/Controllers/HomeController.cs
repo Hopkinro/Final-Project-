@@ -34,17 +34,6 @@ namespace MovieFinal.Controllers
             return View();
         }
 
-        public IActionResult Movies()
-        {
-            return View();
-        }
-
-        [Route("genres")]
-        public IActionResult Genres()
-        {
-            return View();
-        }
-
         public IActionResult AboutUs()
         {
             return View();

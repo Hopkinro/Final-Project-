@@ -107,5 +107,20 @@ namespace MovieFinal.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
+        public IActionResult PopularMovies()
+        {
+            return View();
+        }
+
+        public IActionResult RecommendedMovies()
+        {
+            return View();
+        }
+
+        public IActionResult ReleasingMovies()
+        {
+            return View();
+        }
     }
 }
