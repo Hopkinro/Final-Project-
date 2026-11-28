@@ -21,12 +21,7 @@ namespace MovieFinal.Controllers
 
         public IActionResult Index()
         {
-            var movies = _context.Movies
-                .Include(m => m.Genre)
-                .OrderBy(m => m.Name)
-                .ToList();
-
-            return View(movies);
+            return View();
         }
 
         public IActionResult Privacy()
