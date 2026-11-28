@@ -18,7 +18,7 @@ namespace MovieFinal.Controllers
             _logger = logger;
             _context = context;
         }
-       
+
         public IActionResult Index()
         {
             var movies = _context.Movies
@@ -34,17 +34,6 @@ namespace MovieFinal.Controllers
             return View();
         }
 
-        public IActionResult Movies()
-        {
-            return View();
-        }
-
-        [Route("genres")]
-        public IActionResult Genres()
-        {
-            return View();
-        }
-
         public IActionResult AboutUs()
         {
             return View();
@@ -56,8 +45,4 @@ namespace MovieFinal.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
-
-    
-
-        
-    }
+}

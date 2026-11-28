@@ -35,12 +35,25 @@ namespace MovieFinal.Controllers
             return View(genres);
         }
 
+        public IActionResult PopularMovies()
+        {
+            var popularMovies = context.Movies
+                .Include(m => m.Genre)
+                .Where(m => m.Rating >= 4.0)
+                .OrderBy(m => m.Rating)
+                .ToList();
+            return View(popularMovies);
+        }
 
+        public IActionResult RecommendedMovies()
+        {
+            return View();
+        }
 
-
-
-
-
+        public IActionResult ReleasingMovies()
+        {
+            return View();
+        }
 
         [HttpGet]
         public IActionResult Add()
@@ -106,21 +119,6 @@ namespace MovieFinal.Controllers
             context.SaveChanges();
 
             return RedirectToAction("Index", "Home");
-        }
-
-        public IActionResult PopularMovies()
-        {
-            return View();
-        }
-
-        public IActionResult RecommendedMovies()
-        {
-            return View();
-        }
-
-        public IActionResult ReleasingMovies()
-        {
-            return View();
         }
     }
 }
