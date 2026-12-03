@@ -6,10 +6,10 @@ namespace MovieFinal.Controllers
 {
     public class MoviesController : Controller
     {
-        private MovieContext context { get; set; }
+        private MovieContext _context { get; set; }
         public MoviesController(MovieContext ctx)
         {
-            context = ctx;
+            _context = ctx;
         }
         public IActionResult Index()
         {
@@ -18,7 +18,7 @@ namespace MovieFinal.Controllers
 
         public IActionResult Movies()
         {
-            var movies = context.Movies
+            var movies = _context.Movies
                 .Include(m => m.Genre)
                 .OrderBy(m => m.Name)
                 .ToList();
@@ -28,84 +28,51 @@ namespace MovieFinal.Controllers
 
         public IActionResult Genres()
         {
-            var genres = context.Genres
+            var genres = _context.Genres
                 .OrderBy(g => g.Name)
                 .ToList();
 
             return View(genres);
         }
 
-
-
-
-
-
-
-
-        [HttpGet]
-        public IActionResult Add()
+        public IActionResult PopularMovies()
         {
-            ViewBag.Action = "Add";
-            ViewBag.Genres =
-                context.Genres.OrderBy(g => g.Name).ToList();
+            var popularMovies = _context.Movies
+                .Include(m => m.Genre)
+                .Where(m => m.Rating >= 4.0)
+                .OrderBy(m => m.Rating)
+                .ToList();
 
-            return View("Edit", new Movie());
+            return View(popularMovies);
         }
 
-        [HttpGet]
-        public IActionResult Edit(int id)
+        public IActionResult RecommendedMovies()
         {
-            ViewBag.Action = "Edit";
-
-            ViewBag.Genres =
-                context.Genres.OrderBy(g => g.Name).ToList();
-
-            var movie = context.Movies.Find(id);
-
-            return View(movie);
-        }
-
-        [HttpPost]
-        public IActionResult Edit(Movie movie)
-        {
-            if (ModelState.IsValid)
+            List<string> movieNames = new List<string>
             {
-                if (movie.MovieId == 0)
-                    context.Movies.Add(movie);
-                else
-                    context.Movies.Update(movie);
+                "Moonstruck",
+                "Boyz in the Hood",
+                "Scarface",
+                "Maximum Overdrive",
+                "Cars"
+            };
 
-                context.SaveChanges();
+            var recommendedMovies = _context.Movies
+                .Where(m => movieNames.Contains(m.Name ?? ""))
+                .OrderBy(m => m.Name)
+                .ToList();
 
-                return RedirectToAction("Index", "Home");
-            }
-            else
-            {
-                ViewBag.Action =
-                    movie.MovieId == 0 ? "Add" : "Edit";
-
-                ViewBag.Genres =
-                    context.Genres.OrderBy(g => g.Name).ToList();
-
-                return View(movie);
-            }
+            return View(recommendedMovies);
         }
 
-        [HttpGet]
-        public IActionResult Delete(int id)
+        public IActionResult ReleasingMovies()
         {
-            var movie = context.Movies.Find(id);
+            var releasingMovies = _context.ReleasingMovies
+                .Include(m => m.Genre)
+                .OrderBy(m => m.ReleaseYear)
+                .ToList();
 
-            return View(movie);
-        }
-
-        [HttpPost]
-        public IActionResult Delete(Movie movie)
-        {
-            context.Movies.Remove(movie);
-            context.SaveChanges();
-
-            return RedirectToAction("Index", "Home");
+            return View(releasingMovies);
         }
     }
 }

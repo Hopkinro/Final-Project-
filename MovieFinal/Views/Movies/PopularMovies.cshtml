@@ -1,0 +1,29 @@
+﻿@model IEnumerable<MovieFinal.Data.Movie>
+@{
+    ViewData["Title"] = "Popular Movies Page";
+}
+
+<p>Below is a list of the popular movies in our database with a rating of 4 stars or higher.</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <th>Genre</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Name</td>
+                <td>@movie.Year</td>
+                <td>@movie.Rating</td>
+                <td>@movie.Genre?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
