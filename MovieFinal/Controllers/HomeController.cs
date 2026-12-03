@@ -18,15 +18,10 @@ namespace MovieFinal.Controllers
             _logger = logger;
             _context = context;
         }
-       
+
         public IActionResult Index()
         {
-            var movies = _context.Movies
-                .Include(m => m.Genre)
-                .OrderBy(m => m.Name)
-                .ToList();
-
-            return View(movies);
+            return View();
         }
 
         public IActionResult Privacy()
@@ -45,8 +40,4 @@ namespace MovieFinal.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
-
-    
-
-        
-    }
+}
